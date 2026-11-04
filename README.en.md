@@ -99,3 +99,5 @@ hackintosh-b460i-mac26/
 ## Git Conventions
 
 Every change is committed; diagnostics are committed round by round (`8aa74d2` forensics → `84d0394` EFI swap → `75cbcbe` ResizeAppleGpuBars) so any stage can be revisited. The PlatformInfo values (serial/MLB/UUID/ROM) in the committed configs are placeholders — generate your own with GenSMBIOS or similar before using them.
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

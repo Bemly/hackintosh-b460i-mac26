@@ -99,3 +99,5 @@ hackintosh-b460i-mac26/
 ## Git 约定
 
 改动即 commit（诊断分轮提交：`8aa74d2` 取证 → `84d0394` EFI 回填 → `75cbcbe` ResizeAppleGpuBars），可逐阶段回溯。仓库内 config 的 PlatformInfo（序列号/MLB/UUID/ROM）已替换为占位符，克隆使用前请用 GenSMBIOS 等工具生成自己的标识。
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
