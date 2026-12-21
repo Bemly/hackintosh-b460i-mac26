@@ -1,0 +1,97 @@
+=== ForbiddenItlwm check-my-mac.pl (0.8.0-alpha.1 scripts) — 2026-12-22 ===
+ForbiddenItlwm build check v3
+macOS 26.7.5 (25G5511b), kernel root:xnu-12377.161.15.703.7~3/RELEASE_X86_64, family tahoe
+
+[IO80211Family]
+  sha256 of __TEXT 93bf4bcac00caac8
+  peer manager chain: +0x120 -> +0x28  OK
+  AWDL counters: RX +0x79c, TX +0x7b0  OK
+  MI request layout: OK
+  UMI request layout: OK (shape A)
+  RSSI threshold request: OK
+  IO80211AWDLProtocol vtable: 568 slots  OK
+
+[IO80211 tables]
+  IO80211AWDLProtocol       568 slots, names 17c3e86dd0bc495c
+  IO80211Controller         463 slots, names a8f9dea7da510afc
+  IO80211InfraProtocol      668 slots, names 516aeb0d4889028a
+  IO80211InfraInterface     469 slots, names edc670c56213bade
+  IO80211SkywalkInterface   461 slots, names a62bfcbb3406fb4f
+  IO80211VirtualInterface   505 slots, names f4e364f81e466248
+  imports of the tahoe kext: 1121 of 1121 present
+
+[bluetoothd]
+  sha256 (x86_64) 3f1788199888209d
+  advertising         OK (advertisingFind2673 at 0x40d0dd)
+  scanning            OK (scanningFind2673 at 0x40ce33)
+  randomAddress       OK (randomAddressFind2674 at 0x51168e)
+  extendedConnection  OK (extendedConnectionFind2674 at 0x5112bc)
+  dupFilter           OK (dupFilterFind at 0x750950)
+  advertisingSets     OK (advertisingSetsFind at 0x358490)
+  Apple signature: not valid while BlueToolFixup patches it in memory (expected: the file on disk is unchanged)
+
+RESULT: everything ForbiddenItlwm and BTLEAdvFixup rely on matches this build.
+
+=== ForbiddenItlwm check_compat.sh — 2026-12-22 ===
+AirDrop on Intel Wi-Fi: compatibility check
+Read-only: nothing on this Mac is changed.
+
+1. macOS
+  [info] macOS 26.7.5 (25G5511b), x86_64
+  [WARN] macOS 26 but build 25G5511b isn't verified yet. The driver keeps AirDrop off on it (normal Wi-Fi still works),
+  [WARN] unless you add -itlawdlanybuild, which risks a kernel panic. Please report this build so it can be checked.
+
+2. Intel Wi-Fi card
+  [info] Intel Wi-Fi at PXSX@0: device 0x2723, subsystem 8086:0084, revision 0x001a
+  [info] Wi-Fi driver loaded firmware: iwlwifi-cc-a0-68.ucode
+  [ OK ] AX200. Older family (22000). Users report AirDrop working on Sequoia 15.6.
+
+3. Wi-Fi driver
+  [ OK ] AirportItlwm 2.4.0 is loaded. Normal Wi-Fi works; replace it with ForbiddenItlwm for AirDrop.
+  [info] ForbiddenItlwm's AirDrop interface isn't running (no ItlwmAWDLInterfaceBuild key). That's expected before installing it.
+
+4. Bluetooth
+  [ OK ] Intel Bluetooth 8087:0029 (AX200 class, Bluetooth 5).
+  [ OK ] IntelBluetoothFirmware 2.5.1 is loaded.
+  [ OK ] BlueToolFixup 2.7.2 is loaded.
+  [ OK ] Lilu 1.7.2 is loaded.
+  [info] BTLEAdvFixup isn't loaded. It's part of the AirDrop package.
+  [ OK ] BTLEAdvFixup's patterns each match this macOS's bluetoothd once (advertising=1(original) scanning=1(original) randomAddress=1(original) extendedConnection=1(original) ).
+  [info] Bluetooth state: Off
+
+5. Channels 149 and 44, and country
+  [WARN] Country code: ZZ. The firmware hasn't learned a country, so channels 149 and 44 are listen-only for now.
+  [WARN] AirDrop will use channel 6 (very slow) until a nearby network advertises the country, or until routers
+  [WARN] are heard on 149 or 44.
+  [ OK ] Channels 149, 153, 157 and 161 are in the channel map (needed for 149 at 80 MHz).
+  [ OK ] Channels 36, 40, 44 and 48 are in the channel map (needed for 44 at 80 MHz, from 0.6.0).
+  [info] macOS listed no other nearby networks (it can hide them without Location Services).
+  [info] Channels 149 and 44 also depend on the country's radio laws. Even after it learns the country, the firmware
+  [info] decides, and in some countries (Japan and Turkey, for example) Wi-Fi isn't allowed on 149 to 161 at all.
+  [info] What helps: be near networks that advertise their country (most home and office routers do), or set
+  [info] itlwm_cc=<your country> in boot-args. In the project's tests an iPhone's Personal Hotspot, switched on
+  [info] nearby (not joined), also taught the firmware.
+
+6. AirDrop listener (only while the AirDrop build runs)
+  [info] Skipped: the AirDrop build isn't running.
+
+7. Network stack (QUIC for AirDrop)
+  [WARN] pf is marked incompatible (net.filter_state = pf), so macOS turned off its user-space
+  [WARN] network path (enable_netagent = 0). QUIC, which AirDrop uses, loses its pacing and transfers can be slower.
+  [WARN] Most likely cause on Tahoe: OpenCore Kernel > Quirks > PowerTimeoutKernelPanic. If your hackintosh
+  [WARN] doesn't need it (it stops a panic when a driver is slow to change power state), set it to false and reboot.
+  [info] Other causes: your own pf rules or a firewall app that loads pf anchors.
+
+Verdict
+  Users report AirDrop working with your card. Results vary between machines; please report yours.
+  No country yet, so AirDrop will be on channel 6 (very slow) until the firmware learns one.
+  pf has turned off macOS's user-space network path (section 7): AirDrop works, but transfers can be slower.
+  1 blocker(s) above stop it working on this Mac regardless of the card.
+
+  To help add support, run collect_hw_macos.sh and share the report it writes.
+  It leaves out serial numbers, MAC addresses, network names and paired devices; read it before sharing.
+
+=== 备注 ===
+check_compat.sh 的 1 blocker = macOS 26.7.5 (25G5511b) 尚未被 ForbiddenItlwm 0.8.0-alpha.1 白名单收录（该版最新验到 25G429）。
+check-my-mac.pl 的 RESULT 表明本机 ABI 层面全部匹配（568 槽 vtable / 1121 导入 / bluetoothd patterns）。
+处置：boot-args 加 -itlawdlanybuild 强制开启 AirDrop（上游标注有 kernel panic 风险，仅先用 U 盘验证）；建议把本输出贴到 upstream discussion #98 申请收录。

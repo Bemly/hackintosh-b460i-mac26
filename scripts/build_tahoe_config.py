@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """
-build_tahoe_config.py —— 基于旧 config + OC 1.0.7 Sample.plist 生成 Tahoe 全新 config
+build_tahoe_config.py —— 基于旧 config + OC 1.0.8 Sample.plist 生成 Tahoe 全新 config
 - 继承旧 config 的全部本机定制：SSDT、DeviceProperties、Quirks 调优、三码 SMBIOS、NVRAM
-- 补齐 1.0.7 新增键默认值，删除已废弃键(Misc/Serial/Custom)
+- 补齐 1.0.8 新增键默认值，删除已废弃键(Misc/Serial/Custom)
 - 按依赖顺序重建 Kernel/Add（自动读取新 EFI 的 kext 与可执行文件路径）
 - 重建 UEFI/Drivers、Misc/Tools
 - 强制: boot-args 带 -v；AppleDebug/ApplePanic=True、Target=67；SecureBootModel=Disabled
-用法: build_tahoe_config.py <旧config> <1.0.7 Sample.plist> <新EFI目录> <输出config>
+用法: build_tahoe_config.py <旧config> <1.0.8 Sample.plist> <新EFI目录> <输出config>
 """
 import plistlib, sys, os, copy
 
 # Kext 加载顺序（Lilu 及其依赖在前；codeless kext 无二进制）
 KEXT_ORDER = [
     'Lilu.kext',
+    'DisplayAudio.kext',
     'VirtualSMC.kext',
     'SMCProcessor.kext',
     'SMCSuperIO.kext',
@@ -22,9 +23,12 @@ KEXT_ORDER = [
     'CPUFriendDataProvider.kext',
     'NVMeFix.kext',
     'itlwm.kext',
+    'AirportItlwm.kext',
     'IntelBluetoothFirmware.kext',
-    'IntelBTPatcher.kext',
     'BlueToolFixup.kext',
+    'BTLEAdvFixup.kext',
+    'ForbiddenItlwm.kext',
+    'IntelBTPatcher.kext',
     'RestrictEvents.kext',
     'RealtekRTL8111.kext',
     'RadeonSensor.kext',
@@ -32,24 +36,36 @@ KEXT_ORDER = [
     'USBPorts.kext',
 ]
 KEXT_COMMENT = {
-    'Lilu.kext': 'v1.7.2 patch engine',
-    'VirtualSMC.kext': 'v1.3.7 SMC emulator',
-    'SMCProcessor.kext': 'v1.3.7 CPU temp',
-    'SMCSuperIO.kext': 'v1.3.7 fan sensors',
-    'WhateverGreen.kext': 'v1.7.0 graphics patches for Tahoe',
-    'AppleALC.kext': 'v1.9.7 ALC662 layout-id 7',
-    'CPUFriend.kext': 'v1.3.0 power management',
+    'Lilu.kext': 'v1.7.3 patch engine (Dortania build 2026-12-06)',
+    'DisplayAudio.kext': 'v0.0.10 HDMI/DP native volume & mute controls (needs Lilu 1.7.3+)',
+    'VirtualSMC.kext': 'v1.3.9 SMC emulator (Dortania build 2026-12-06)',
+    'SMCProcessor.kext': 'v1.3.9 CPU temp (Dortania build 2026-12-06)',
+    'SMCSuperIO.kext': 'v1.3.9 fan sensors (Dortania build 2026-12-06)',
+    'WhateverGreen.kext': 'v1.7.2 graphics patches for Tahoe (Dortania build 2026-12-06)',
+    'AppleALC.kext': 'v1.9.8 ALC662 layout-id 7 (Dortania build 2026-09-28)',
+    'CPUFriend.kext': 'v1.3.1 power management (Dortania build 2025-07-13)',
     'CPUFriendDataProvider.kext': 'local CPUFriend data profile',
-    'NVMeFix.kext': 'v1.1.3 NVMe fixes',
-    'itlwm.kext': 'v2.3.0 Intel AX200 WiFi (use with HeliPort)',
-    'IntelBluetoothFirmware.kext': 'v2.5.1 AX200 BT firmware (Tahoe fork)',
-    'IntelBTPatcher.kext': 'v2.5.1 Intel BT patcher (Tahoe fork)',
-    'BlueToolFixup.kext': 'v2.7.2 BT fix for Monterey+',
-    'RestrictEvents.kext': 'v1.1.6 OTA with revpatch=sbvmm',
+    'NVMeFix.kext': 'v1.1.4 NVMe fixes (Dortania build 2026-12-06)',
+    'itlwm.kext': 'v2.3.0 DISABLED - superseded by ForbiddenItlwm 0.8.0-alpha.1 (AirDrop)',
+    'AirportItlwm.kext': 'v2.4.0-alpha DISABLED - replaced by ForbiddenItlwm 0.8.0-alpha.1 (AirDrop)',
+    'IntelBluetoothFirmware.kext': 'v2.5.4 AX200 BT firmware (lshbluesky Tahoe fork)',
+    'IntelBTPatcher.kext': 'v2.5.4 Intel BT patcher - DISABLED: BTLEAdvFixup replaces it (same hook, do not load both)',
+    'BlueToolFixup.kext': 'v2.7.3 BT fix for Monterey+ (Dortania build 2026-12-06)',
+    'BTLEAdvFixup.kext': 'v0.9.14 Tahoe - BLE advertising for ForbiddenItlwm (replaces IntelBTPatcher)',
+    'ForbiddenItlwm.kext': 'v0.8.0-alpha.1 Tahoe - AirDrop/AWDL for Intel WiFi (replaces AirportItlwm)',
+    'RestrictEvents.kext': 'v1.1.7 OTA with revpatch=sbvmm (Dortania build 2025-07-13)',
     'RealtekRTL8111.kext': 'v3.0.0 RTL8111 (Tahoe AppleVTD)',
     'RadeonSensor.kext': 'v0.3.3 RX6800 temp',
     'SMCRadeonGPU.kext': 'v0.3.3 RX6800 GPU sensor',
     'USBPorts.kext': 'local USB port map',
+}
+# 与当前 config 对齐的禁用条目（文件保留作回退，不加载）
+KEXT_DISABLED = {'itlwm.kext', 'AirportItlwm.kext', 'IntelBTPatcher.kext'}
+# 仅 Tahoe 段加载的新 kext
+KEXT_KERNEL_RANGE = {
+    'DisplayAudio.kext': ('25.0.0', '25.99.99'),
+    'BTLEAdvFixup.kext': ('25.0.0', '25.99.99'),
+    'ForbiddenItlwm.kext': ('25.0.0', '25.99.99'),
 }
 DRIVERS = [
     ('OpenRuntime.efi', False, 'runtime services'),
@@ -89,10 +105,10 @@ def build_kernel_add(efi_dir):
             'Arch': 'Any',
             'BundlePath': name,
             'Comment': KEXT_COMMENT.get(name, ''),
-            'Enabled': True,
+            'Enabled': name not in KEXT_DISABLED,
             'ExecutablePath': find_executable(kpath),
-            'MaxKernel': '',
-            'MinKernel': '',
+            'MaxKernel': KEXT_KERNEL_RANGE.get(name, ('', ''))[1],
+            'MinKernel': KEXT_KERNEL_RANGE.get(name, ('', ''))[0],
             'PlistPath': 'Contents/Info.plist',
         })
     present = {d for d in os.listdir(kdir) if d.endswith('.kext')}
@@ -101,7 +117,8 @@ def build_kernel_add(efi_dir):
     return add
 
 def build_drivers():
-    return [{'Arguments': '', 'Comment': c, 'Enabled': True, 'LoadEarly': early, 'Path': p}
+    return [{'Arguments': '', 'Comment': c, 'Enabled': True, 'HideVerbose': False,
+             'LoadEarly': early, 'Path': p}
             for p, early, c in DRIVERS]
 
 def build_tools():
@@ -125,7 +142,7 @@ def main(old_p, sample_p, efi_dir, out_p):
     # 1) 递归补全默认值（列表不动）
     merge_defaults(old, sam)
 
-    # 2) 删除 1.0.7 已废弃的键
+    # 2) 删除 1.0.7 已废弃的键（1.0.8 仍兼容）
     old.get('Misc', {}).get('Serial', {}).pop('Custom', None)
 
     # 3) 还原定制块
@@ -147,7 +164,7 @@ def main(old_p, sample_p, efi_dir, out_p):
 
     # 6) boot-args：-v 跑码 + Tahoe 必需参数（-ibtcompatbeta 蓝牙、revpatch=sbvmm OTA）
     nv = old['NVRAM']['Add']['7C436110-AB2A-4BBB-A880-FE41995C9F82']
-    required = ['-v', '-ibtcompatbeta', 'revpatch=sbvmm']
+    required = ['-v', '-ibtcompatbeta', 'revpatch=sbvmm', '-btleadv', '-itlawdlanybuild']
     args = (nv.get('boot-args') or '').split()
     args = [a for a in args if a not in required]
     nv['boot-args'] = ' '.join(required + args)

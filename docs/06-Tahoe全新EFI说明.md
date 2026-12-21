@@ -1,4 +1,6 @@
-# 06 · macOS 26 Tahoe 全新 EFI 说明（OC 1.0.7）
+# 06 · macOS 26 Tahoe 全新 EFI 说明（OC 1.0.7 初版；最新状态见 docs/09）
+
+> ⚠️ 本文为 2026-08-30 初版存档（OC 1.0.7 + 初版 kext）。2026-12-07 起 WiFi 已改为 AirportItlwm→ForbiddenItlwm（见 commit 2cf65c0）；2026-12-22 全量升级到 OC 1.0.8 + 最新 kext + DisplayAudio，详见 `docs/09-2026-12-22-ForbiddenItlwm-DisplayAudio-升级记录.md`。
 
 > 产物目录：`efi-new/tahoe-oc107/EFI/`
 > 配套软件：`efi-new/companion/HeliPort-v1.5.0.dmg`

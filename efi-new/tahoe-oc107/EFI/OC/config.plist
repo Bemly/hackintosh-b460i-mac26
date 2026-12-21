@@ -358,7 +358,7 @@
 				<key>BundlePath</key>
 				<string>Lilu.kext</string>
 				<key>Comment</key>
-				<string>v1.7.2 patch engine</string>
+				<string>v1.7.3 patch engine (Dortania build 2026-12-06)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -374,9 +374,27 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
+				<string>DisplayAudio.kext</string>
+				<key>Comment</key>
+				<string>v0.0.10 HDMI/DP native volume &amp; mute controls (needs Lilu 1.7.3+)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/DisplayAudio</string>
+				<key>MaxKernel</key>
+				<string>25.99.99</string>
+				<key>MinKernel</key>
+				<string>25.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
 				<string>VirtualSMC.kext</string>
 				<key>Comment</key>
-				<string>v1.3.7 SMC emulator</string>
+				<string>v1.3.9 SMC emulator (Dortania build 2026-12-06)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -394,7 +412,7 @@
 				<key>BundlePath</key>
 				<string>SMCProcessor.kext</string>
 				<key>Comment</key>
-				<string>v1.3.7 CPU temp</string>
+				<string>v1.3.9 CPU temp (Dortania build 2026-12-06)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -412,7 +430,7 @@
 				<key>BundlePath</key>
 				<string>SMCSuperIO.kext</string>
 				<key>Comment</key>
-				<string>v1.3.7 fan sensors</string>
+				<string>v1.3.9 fan sensors (Dortania build 2026-12-06)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -430,7 +448,7 @@
 				<key>BundlePath</key>
 				<string>WhateverGreen.kext</string>
 				<key>Comment</key>
-				<string>v1.7.0 graphics patches for Tahoe</string>
+				<string>v1.7.2 graphics patches for Tahoe (Dortania build 2026-12-06)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -448,7 +466,7 @@
 				<key>BundlePath</key>
 				<string>AppleALC.kext</string>
 				<key>Comment</key>
-				<string>v1.9.7 ALC662 layout-id 7</string>
+				<string>v1.9.8 ALC662 layout-id 7 (Dortania build 2026-09-28)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -466,7 +484,7 @@
 				<key>BundlePath</key>
 				<string>CPUFriend.kext</string>
 				<key>Comment</key>
-				<string>v1.3.0 power management</string>
+				<string>v1.3.1 power management (Dortania build 2025-07-13)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -502,7 +520,7 @@
 				<key>BundlePath</key>
 				<string>NVMeFix.kext</string>
 				<key>Comment</key>
-				<string>v1.1.3 NVMe fixes</string>
+				<string>v1.1.4 NVMe fixes (Dortania build 2026-12-06)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -520,7 +538,7 @@
 				<key>BundlePath</key>
 				<string>itlwm.kext</string>
 				<key>Comment</key>
-				<string>v2.3.0 DISABLED - replaced by AirportItlwm-Tahoe v2.4.0-alpha (laobamac)</string>
+				<string>v2.3.0 DISABLED - superseded by ForbiddenItlwm 0.8.0-alpha.1 (AirDrop)</string>
 				<key>Enabled</key>
 				<false/>
 				<key>ExecutablePath</key>
@@ -538,9 +556,9 @@
 				<key>BundlePath</key>
 				<string>AirportItlwm.kext</string>
 				<key>Comment</key>
-				<string>v2.4.0-alpha Tahoe RELEASE laobamac native WiFi for AX200</string>
+				<string>v2.4.0-alpha DISABLED - replaced by ForbiddenItlwm 0.8.0-alpha.1 (AirDrop)</string>
 				<key>Enabled</key>
-				<true/>
+				<false/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/AirportItlwm</string>
 				<key>MaxKernel</key>
@@ -556,7 +574,7 @@
 				<key>BundlePath</key>
 				<string>IntelBluetoothFirmware.kext</string>
 				<key>Comment</key>
-				<string>v2.5.1 AX200 BT firmware (Tahoe fork)</string>
+				<string>v2.5.4 AX200 BT firmware (lshbluesky Tahoe fork)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -572,27 +590,9 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
-				<string>IntelBTPatcher.kext</string>
-				<key>Comment</key>
-				<string>v2.5.1 Intel BT patcher (Tahoe fork)</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/IntelBTPatcher</string>
-				<key>MaxKernel</key>
-				<string></string>
-				<key>MinKernel</key>
-				<string></string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>Any</string>
-				<key>BundlePath</key>
 				<string>BlueToolFixup.kext</string>
 				<key>Comment</key>
-				<string>v2.7.2 BT fix for Monterey+</string>
+				<string>v2.7.3 BT fix for Monterey+ (Dortania build 2026-12-06)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -608,9 +608,63 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
+				<string>BTLEAdvFixup.kext</string>
+				<key>Comment</key>
+				<string>v0.9.14 Tahoe - BLE advertising for ForbiddenItlwm (replaces IntelBTPatcher)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/BTLEAdvFixup</string>
+				<key>MaxKernel</key>
+				<string>25.99.99</string>
+				<key>MinKernel</key>
+				<string>25.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>ForbiddenItlwm.kext</string>
+				<key>Comment</key>
+				<string>v0.8.0-alpha.1 Tahoe - AirDrop/AWDL for Intel WiFi (replaces AirportItlwm)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/ForbiddenItlwm</string>
+				<key>MaxKernel</key>
+				<string>25.99.99</string>
+				<key>MinKernel</key>
+				<string>25.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>IntelBTPatcher.kext</string>
+				<key>Comment</key>
+				<string>v2.5.4 Intel BT patcher - DISABLED: BTLEAdvFixup replaces it (same hook, do not load both)</string>
+				<key>Enabled</key>
+				<false/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/IntelBTPatcher</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
 				<string>RestrictEvents.kext</string>
 				<key>Comment</key>
-				<string>v1.1.6 OTA with revpatch=sbvmm</string>
+				<string>v1.1.7 OTA with revpatch=sbvmm (Dortania build 2025-07-13)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1289,7 +1343,7 @@
 				AAAAAAAAAAAAAAAAAAAAAA==
 				</data>
 				<key>boot-args</key>
-				<string>-v -ibtcompatbeta revpatch=sbvmm agdpmod=pikera keepsyms=1 debug=0x100</string>
+				<string>-v -ibtcompatbeta revpatch=sbvmm agdpmod=pikera keepsyms=1 debug=0x100 -btleadv -itlawdlanybuild</string>
 				<key>csr-active-config</key>
 				<data>
 				AwAAAA==
@@ -1475,6 +1529,8 @@
 				<string>runtime services</string>
 				<key>Enabled</key>
 				<true/>
+				<key>HideVerbose</key>
+				<false/>
 				<key>LoadEarly</key>
 				<false/>
 				<key>Path</key>
@@ -1487,6 +1543,8 @@
 				<string>graphical picker</string>
 				<key>Enabled</key>
 				<true/>
+				<key>HideVerbose</key>
+				<false/>
 				<key>LoadEarly</key>
 				<false/>
 				<key>Path</key>
@@ -1499,6 +1557,8 @@
 				<string>open-source HFS driver</string>
 				<key>Enabled</key>
 				<true/>
+				<key>HideVerbose</key>
+				<false/>
 				<key>LoadEarly</key>
 				<false/>
 				<key>Path</key>
@@ -1511,6 +1571,8 @@
 				<string>reset NVRAM entry</string>
 				<key>Enabled</key>
 				<true/>
+				<key>HideVerbose</key>
+				<false/>
 				<key>LoadEarly</key>
 				<false/>
 				<key>Path</key>
@@ -1523,6 +1585,8 @@
 				<string>boot screenshot</string>
 				<key>Enabled</key>
 				<true/>
+				<key>HideVerbose</key>
+				<false/>
 				<key>LoadEarly</key>
 				<false/>
 				<key>Path</key>
