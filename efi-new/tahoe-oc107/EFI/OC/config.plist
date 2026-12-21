@@ -374,6 +374,24 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
+				<string>SimpleHDA.kext</string>
+				<key>Comment</key>
+				<string>v1.0.4-alpha Tahoe - restore AppleHDA for AppleALC (onboard ALC662)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/SimpleHDA</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string>25.0.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
 				<string>DisplayAudio.kext</string>
 				<key>Comment</key>
 				<string>v0.0.10 HDMI/DP native volume &amp; mute controls (needs Lilu 1.7.3+)</string>

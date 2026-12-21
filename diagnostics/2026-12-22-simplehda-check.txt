@@ -1,0 +1,16 @@
+=== SimpleHDA 1.0.4-alpha compatibility check — 2026-12-22 ===
+Source: https://github.com/laobamac/SimpleHDA (release v1.0.4-alpha, 2026-12-06, commit 0748ca787d049bc75ef1e4ea46701ddc92f552b4)
+Asset: SimpleHDA-Tahoe-v1.0.4-RELEASE-alpha-0748ca7.zip
+sha256: 0150baa88070aca224d81fb1b11932d2c2d5729d68bbf9d06bb0c3bb6b49f038  (matches GitHub release digest)
+SimpleHDA.kext Info: CFBundleIdentifier cn.laobamac.SimpleHDA, CFBundleShortVersionString 1.0.4, x86_64; OSBundleLibraries as.vit9696.Lilu = 1.7.1
+Current: Lilu 1.7.3 (>=1.7.1 OK); Kernel→Quirks→DisableLinkeditJettison = True (required OK); layout-id 7 already in DeviceProperties PciRoot(0x0)/Pci(0x1F,0x3); AppleALC 1.9.8 enabled (co-op mode)
+Supported: macOS Tahoe+ Darwin 25–27. Supported module boundary as compiled (KernelVersion::Tahoe..GoldenGate)
+Upstream Verification.json: hardware_audio_verified=false (build/offline only; real hardware needs user test)
+Change: add SimpleHDA.kext to Kexts; Kernel→Add after Lilu; no boot-args; no HAL pkg installed.
+
+=== Internal ESP deployment 2026-12-22 01:08 ===
+Pre-change backup: /Users/bemly/hackintosh-esp-backup-20261222-pre-simplehda/EFI (249 files; config sha 8bca3f20...)
+Deploy: rsync -a --delete /tmp/efi-deploy-simplehda/EFI/ -> /Volumes/NO NAME/EFI/ after merging ESP PlatformInfo
+After: 251 files (was 249; +2 SimpleHDA.kext files), changed only config.plist path (adds SimpleHDA entry); config sha 4e3ac02d...
+ocvalidate 1.0.8 /Volumes/NO NAME/EFI/OC/config.plist -> No issues found
+Kernel Add now 24 (21 Enabled): 0 Lilu, 1 SimpleHDA, 2 DisplayAudio, 3 DisplayBrightness...

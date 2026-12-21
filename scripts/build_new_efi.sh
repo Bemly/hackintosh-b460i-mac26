@@ -7,6 +7,7 @@ OLD="$ROOT/efi-backup/original-20260830/EFI"
 OC="$ROOT/tools/oc-1.0.8/X64/EFI"
 STG="$ROOT/tools/_downloads/staging"
 NEW="$ROOT/tools/_downloads/kexts-20261222/extracted"
+SHDA="$ROOT/tools/_downloads/simplehda-v1.0.4-alpha/extracted/SimpleHDA-Tahoe-v1.0.4-RELEASE-alpha-0748ca7"
 OUT="$ROOT/efi-new/tahoe-oc107/EFI"
 
 rm -rf "$(dirname "$OUT")"
@@ -30,6 +31,7 @@ cp "$OLD/OC/ACPI/"*.aml "$OUT/OC/ACPI/"
 
 # 5) Kexts —— 2026-12-22 最新版（Dortania build-repo builds + lshbluesky fork）
 cp -R "$NEW/Lilu-1.7.3-RELEASE/Lilu.kext" "$OUT/OC/Kexts/"
+cp -R "$SHDA/SimpleHDA.kext" "$OUT/OC/Kexts/"
 cp -R "$NEW/DisplayAudio-0.0.10-RELEASE/DisplayAudio.kext" "$OUT/OC/Kexts/"
 cp -R "$ROOT/tools/_downloads/displaybrightness-0.0.45/extracted/DisplayBrightness-0.0.45-RELEASE/DisplayBrightness.kext" "$OUT/OC/Kexts/"
 cp -R "$NEW/VirtualSMC-1.3.9-RELEASE/Kexts/VirtualSMC.kext" "$OUT/OC/Kexts/"

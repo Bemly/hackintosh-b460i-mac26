@@ -13,6 +13,7 @@ import plistlib, sys, os, copy
 # Kext 加载顺序（Lilu 及其依赖在前；codeless kext 无二进制）
 KEXT_ORDER = [
     'Lilu.kext',
+    'SimpleHDA.kext',
     'DisplayAudio.kext',
     'DisplayBrightness.kext',
     'VirtualSMC.kext',
@@ -38,6 +39,7 @@ KEXT_ORDER = [
 ]
 KEXT_COMMENT = {
     'Lilu.kext': 'v1.7.3 patch engine (Dortania build 2026-12-06)',
+    'SimpleHDA.kext': 'v1.0.4-alpha Tahoe - restore AppleHDA for AppleALC (onboard ALC662)',
     'DisplayAudio.kext': 'v0.0.10 HDMI/DP native volume & mute controls (needs Lilu 1.7.3+)',
     'DisplayBrightness.kext': 'v0.0.45 external display DDC/CI brightness (needs Lilu 1.7.3+)',
     'VirtualSMC.kext': 'v1.3.9 SMC emulator (Dortania build 2026-12-06)',
@@ -65,6 +67,7 @@ KEXT_COMMENT = {
 KEXT_DISABLED = {'itlwm.kext', 'AirportItlwm.kext', 'IntelBTPatcher.kext'}
 # 仅 Tahoe 段加载的新 kext
 KEXT_KERNEL_RANGE = {
+    'SimpleHDA.kext': ('25.0.0', ''),
     'DisplayAudio.kext': ('25.0.0', '25.99.99'),
     'DisplayBrightness.kext': ('25.0.0', '25.99.99'),
     'BTLEAdvFixup.kext': ('25.0.0', '25.99.99'),

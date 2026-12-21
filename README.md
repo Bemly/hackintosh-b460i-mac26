@@ -4,7 +4,7 @@
 
 > 2026-08-31 更新：黑屏问题已根治。现网运行 macOS Tahoe 26.6.2，引导 OpenCore **1.0.7**，内置盘与 U盘 ESP 均为同一套新 EFI，多次重启验证 100% 成功。
 
-> 2026-12-22 更新：WiFi 切 ForbiddenItlwm 0.8.0-alpha.1（AWDL 隔空投送，配 BTLEAdvFixup 0.9.14）；新增 DisplayAudio 0.0.10、DisplayBrightness 0.0.45；全量 kext 升级（Lilu 1.7.3 等）；OpenCore 1.0.8。详见 [docs/09-2026-12-22-ForbiddenItlwm-DisplayAudio-升级记录.md](docs/09-2026-12-22-ForbiddenItlwm-DisplayAudio-升级记录.md)；[DisplayBrightness 说明](docs/10-2026-12-22-DisplayBrightness-外接显示器亮度.md)。
+> 2026-12-22 更新：WiFi 切 ForbiddenItlwm 0.8.0-alpha.1（AWDL 隔空投送，配 BTLEAdvFixup 0.9.14）；新增 DisplayAudio 0.0.10、DisplayBrightness 0.0.45；全量 kext 升级（Lilu 1.7.3 等）；OpenCore 1.0.8；补 SimpleHDA 1.0.4-alpha 恢复板载 ALC662 模拟音频。详见 [docs/09-2026-12-22-ForbiddenItlwm-DisplayAudio-升级记录.md](docs/09-2026-12-22-ForbiddenItlwm-DisplayAudio-升级记录.md)；[DisplayBrightness 说明](docs/10-2026-12-22-DisplayBrightness-外接显示器亮度.md)。
 
 ## 机器配置
 

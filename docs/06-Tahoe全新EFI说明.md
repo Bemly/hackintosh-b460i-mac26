@@ -89,6 +89,8 @@ OpenShell.efi（UEFI Shell 排障）、CsrUtil.efi（SIP 切换）。
 
 ## 5. ⚠️ 板载模拟音频在 Tahoe 的已知限制（重要预期管理）
 
+> **2026-12-22 更新**：已新增 SimpleHDA 1.0.4-alpha（OpenCore 注入恢复原版 AppleHDA，配合现有 AppleALC + layout-id 7）——见 docs/12。以下为原记录。
+
 macOS 26 **删除了 AppleHDA.kext，导致 AppleALC 失效**（Dortania Tahoe 指南明确）。也就是说：升级后，主板 3.5mm 耳机孔/后置音频口默认会**没有声音**。
 
 - **不受影响**：走 RX6800 的 DP/HDMI 音频（显示器喇叭/耳机）、USB 声卡/蓝牙耳机 —— 这些是数字音频，照常工作。
