@@ -12,3 +12,13 @@ BOOTx64.efi / OpenCore.efi / config.plist 均在位
            Kernel/Add 19 项（18 Enabled），WiFi=AirportItlwm.kext Enabled=True
 ocvalidate 1.0.7 -> No issues found
 用途: 新 EFI 启动失败时，开机 F11（主板启动菜单）选 UEFI: Disk 2.0 / USB 即可回到升级前可用的旧 EFI。
+
+=== 2026-12-22 00:48 追加：U盘说明 ===
+/Volumes/OLDUEFI/说明.txt (1373 B)
+/Volumes/OLDUEFI/说明/ 7 个文件：docs 09/10/11 + diagnostics 4 份
+注：说明只写 OLDUEFI 数据区，不写 EFI 分区（保持 EFI 分区只含旧 EFI）。
+
+=== 00:48 最终状态 ===
+重新格式化后重做：EFI 241 普通文件与备份 sha256 完全一致，diskutil verifyVolume disk8s1/disk8s2 均 exit code 0。
+说明只写 OLDUEFI 数据区：/Volumes/OLDUEFI/说明.txt + 说明/（7 文件）。
+注意：不要在 disk8s1 根目录加说明文件（曾触发 FSKit msdos 报错并丢文件）；说明只放数据区。
