@@ -1,0 +1,13 @@
+=== DisplayBrightness 0.0.45 本机兼容性核对 — 2026-12-22 ===
+sw_vers: ProductName macOS / ProductVersion 26.7.5 / BuildVersion 25G5511b
+uname -r: 25.6.0 (Darwin major.minor = 25.6, matches Tahoe profile requirement)
+
+kmutil showloaded | grep IOGraphicsFamily:
+119   16 0xffffff7f959ce000 0x2e24a 0x2e24a com.apple.iokit.IOGraphicsFamily (600) 74AA6483-8AB4-3A94-8143-5E306C16D7DA <19 9 7 6 3 1>
+
+DisplayBrightness 0.0.45 ImageGate.hpp Tahoe profile uuid bytes:
+74 aa 64 83 8a b4 3a 94 81 43 5e 30 6c 16 d7 da  -> 74AA6483-8AB4-3A94-8143-5E306C16D7DA (25G332 reference)
+
+RESULT: Darwin 25.6 + IOGraphicsFamily UUID matches -> DisplayBrightness Tahoe profile matches, automatic (no -dbcompat).
+Requirement: Lilu 1.7.3+ (current EFI Lilu = 1.7.3). Monitor must have DDC/CI enabled.
+Package: DisplayBrightness-0.0.45-RELEASE.zip sha256 d73e960c62a275b65d01a207e54d66e896be6d57228ae5f3e304690094e3f7b4 (matches release page/SHA256SUMS)

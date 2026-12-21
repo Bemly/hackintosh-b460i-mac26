@@ -14,6 +14,7 @@ import plistlib, sys, os, copy
 KEXT_ORDER = [
     'Lilu.kext',
     'DisplayAudio.kext',
+    'DisplayBrightness.kext',
     'VirtualSMC.kext',
     'SMCProcessor.kext',
     'SMCSuperIO.kext',
@@ -38,6 +39,7 @@ KEXT_ORDER = [
 KEXT_COMMENT = {
     'Lilu.kext': 'v1.7.3 patch engine (Dortania build 2026-12-06)',
     'DisplayAudio.kext': 'v0.0.10 HDMI/DP native volume & mute controls (needs Lilu 1.7.3+)',
+    'DisplayBrightness.kext': 'v0.0.45 external display DDC/CI brightness (needs Lilu 1.7.3+)',
     'VirtualSMC.kext': 'v1.3.9 SMC emulator (Dortania build 2026-12-06)',
     'SMCProcessor.kext': 'v1.3.9 CPU temp (Dortania build 2026-12-06)',
     'SMCSuperIO.kext': 'v1.3.9 fan sensors (Dortania build 2026-12-06)',
@@ -64,6 +66,7 @@ KEXT_DISABLED = {'itlwm.kext', 'AirportItlwm.kext', 'IntelBTPatcher.kext'}
 # 仅 Tahoe 段加载的新 kext
 KEXT_KERNEL_RANGE = {
     'DisplayAudio.kext': ('25.0.0', '25.99.99'),
+    'DisplayBrightness.kext': ('25.0.0', '25.99.99'),
     'BTLEAdvFixup.kext': ('25.0.0', '25.99.99'),
     'ForbiddenItlwm.kext': ('25.0.0', '25.99.99'),
 }

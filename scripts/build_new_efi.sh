@@ -31,6 +31,7 @@ cp "$OLD/OC/ACPI/"*.aml "$OUT/OC/ACPI/"
 # 5) Kexts —— 2026-12-22 最新版（Dortania build-repo builds + lshbluesky fork）
 cp -R "$NEW/Lilu-1.7.3-RELEASE/Lilu.kext" "$OUT/OC/Kexts/"
 cp -R "$NEW/DisplayAudio-0.0.10-RELEASE/DisplayAudio.kext" "$OUT/OC/Kexts/"
+cp -R "$ROOT/tools/_downloads/displaybrightness-0.0.45/extracted/DisplayBrightness-0.0.45-RELEASE/DisplayBrightness.kext" "$OUT/OC/Kexts/"
 cp -R "$NEW/VirtualSMC-1.3.9-RELEASE/Kexts/VirtualSMC.kext" "$OUT/OC/Kexts/"
 cp -R "$NEW/VirtualSMC-1.3.9-RELEASE/Kexts/SMCProcessor.kext" "$OUT/OC/Kexts/"
 cp -R "$NEW/VirtualSMC-1.3.9-RELEASE/Kexts/SMCSuperIO.kext" "$OUT/OC/Kexts/"
