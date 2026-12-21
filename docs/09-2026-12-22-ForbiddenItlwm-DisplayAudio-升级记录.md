@@ -68,6 +68,9 @@ OpenCore 1.0.8 需要 `UEFI → Drivers` 每项补新键 `HideVerbose=false`（1
 - 回退上一版：`git revert` 本次 commit（上一版 2cf65c0：AirportItlwm 2.4.0-alpha 在编）
 - 本次改动只动 `efi-new/tahoe-oc107/EFI` 的 OC 文件与 config；ESP 上机前先用 U 盘验证
 
-## 4. 部署状态
+## 4. 部署状态（2026-12-22 00:32 已部署至内置盘 ESP）
 
-本次只更新仓库 `efi-new/tahoe-oc107/EFI`（未挂载 ESP / 未部署；disk0s1 需管理员授权）。部署时：挂载 internal ESP 后，将整个 `efi-new/tahoe-oc107/EFI` 覆盖到 ESP 根目录（先备份现 ESP 的 `EFI/OC/config.plist`），先用 U 盘验证再写内置盘。
+- 已用管理员权限挂载 disk0s1 → `/Volumes/NO NAME`，原 ESP `EFI` 全量备份在 `/Users/bemly/hackintosh-esp-backup-20261222/EFI`（241 文件）。
+- 已把 `efi-new/tahoe-oc107/EFI` 的部署副本写入 ESP（249 文件，与 staging 逐文件 sha256 一致；新增 8 文件、修改 34 文件、删除 0）。部署时以 ESP 原 `PlatformInfo`（真实三码）覆盖仓库的脱敏值（未回写仓库）。
+- `ocvalidate 1.0.8 '/Volumes/NO NAME/EFI/OC/config.plist'` → No issues found。
+- 部署日志：`diagnostics/2026-12-22-esp-deployment.txt`。回退：把备份的 `EFI` 拷回并重启。

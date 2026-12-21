@@ -1,0 +1,23 @@
+=== 2026-12-22 内置盘 ESP 部署记录 ===
+时间: 2026-12-22 00:32 (Asia/Hong_Kong)
+卷: /Volumes/NO NAME (disk0s1, EFI, internal, 8.6 GB)
+挂载: diskutil mount disk0s1 -> Volume NO NAME on disk0s1 mounted
+
+部署前备份: /Users/bemly/hackintosh-esp-backup-20261222/EFI (241 个普通文件, 65M)
+备份前 config.plist sha256: 316b89a89acf98301ad11cda269d4bef6b4a33104139dd2548aebdb4fb3f1dd4
+部署前 ESP config == repo 2cf65c0 config (仅 PlatformInfo 四项实机值不同)
+
+部署: rsync -a --delete /tmp/efi-deploy-20261222/EFI/ '/Volumes/NO NAME/EFI/'
+部署前把原 ESP PlatformInfo (MLB/ROM/SystemSerialNumber/SystemUUID) 合并进 staging 的 config.plist（未回写仓库脱敏值）
+部署后 ESP config sha256: 8bca3f20aba3455f0507df892fb93c5c836cd1e5b32fe84535692e8427a598ba
+
+部署后:
+- ESP 普通文件 249 个，与 staging (efi-new/tahoe-oc107/EFI + 实机 PlatformInfo) 逐文件 sha256 完全一致
+- 相对部署前：新增 8 文件（ForbiddenItlwm/BTLEAdvFixup/DisplayAudio/DisplayBrightness kext 各 2）、修改 34 文件、删除 0
+- PlatformInfo 与部署前逐字节一致（实机三码未变）
+- boot-args: ... -btleadv -itlawdlanybuild
+- Kernel/Add: 23 项（20 Enabled，3 Disabled：itlwm / AirportItlwm / IntelBTPatcher）
+- ocvalidate 1.0.8 '/Volumes/NO NAME/EFI/OC/config.plist' -> No issues found
+- plistlib load OK
+
+回退: 把 /Users/bemly/hackintosh-esp-backup-20261222/EFI 拷回 /Volumes/NO NAME/EFI
