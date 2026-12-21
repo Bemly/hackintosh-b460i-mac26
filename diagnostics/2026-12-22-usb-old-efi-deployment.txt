@@ -1,0 +1,14 @@
+=== 2026-12-22 U盘应急盘：格式化 + 旧 EFI 写入 ===
+U盘: /dev/disk8 (external, USB, 62.9 GB, ioreg "Disk 2.0")
+格式化前: FDisk_partition_scheme, 1个 1.5MB 0xEF 分区, 其余 free space（无可用文件系统）
+命令: diskutil eraseDisk FAT32 OLDUEFI GPT /dev/disk8
+格式化后: GPT: disk8s1 EFI 209.7MB (MS-DOS FAT32) + disk8s2 Microsoft Basic Data OLDUEFI 62.7GB
+
+写入源: /Users/bemly/hackintosh-esp-backup-20261222/EFI （升级前原内置盘 ESP 的全量备份 = 2cf65c0 基线旧 EFI）
+目标: /Volumes/EFI/EFI (disk8s1 根目录)
+写入: ditto; 普通文件 241 个，逐文件 sha256 与原备份完全一致；含 AppleDouble 资源文件共 456 个 / 66M
+BOOTx64.efi / OpenCore.efi / config.plist 均在位
+旧 config: boot-args "-v -ibtcompatbeta revpatch=sbvmm agdpmod=pikera keepsyms=1 debug=0x100"
+           Kernel/Add 19 项（18 Enabled），WiFi=AirportItlwm.kext Enabled=True
+ocvalidate 1.0.7 -> No issues found
+用途: 新 EFI 启动失败时，开机 F11（主板启动菜单）选 UEFI: Disk 2.0 / USB 即可回到升级前可用的旧 EFI。
