@@ -5,6 +5,7 @@ Hackintosh workspace for a Colorful B460I + i5-10400 + RX 6800 build: migrated f
 > Updated 2026-08-31: the black-screen issue is fixed. The machine now runs macOS Tahoe 26.6.2, boots via OpenCore **1.0.7**, with identical new EFI on both the internal disk ESP and the USB stick ESP. Verified across multiple reboots with a 100% success rate.
 
 > Updated 2026-12-22: WiFi switched to ForbiddenItlwm 0.8.0-alpha.1 (AWDL AirDrop, with BTLEAdvFixup 0.9.14); DisplayAudio 0.0.10 and DisplayBrightness 0.0.45 added; all kexts upgraded (Lilu 1.7.3 etc.); OpenCore 1.0.8; SimpleHDA 1.0.4-alpha restores onboard ALC662 analog audio. See [docs/09-2026-12-22-ForbiddenItlwm-DisplayAudio-升级记录.md](docs/09-2026-12-22-ForbiddenItlwm-DisplayAudio-升级记录.md).
+> Research note: no usable AMD ROCm/HIP driver for macOS (ROCm is Linux/Windows only; community projects are Apple Silicon + Thunderbolt eGPU only) — see [docs/13](docs/13-2026-12-22-AMD-ROCm-HIP-macOS调研.md).
 
 ## Hardware
 
