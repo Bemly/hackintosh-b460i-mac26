@@ -1,10 +1,11 @@
 # hackintosh-b460i-mac26
 
-Hackintosh workspace for a Colorful B460I + i5-10400 + RX 6800 build: migrated from macOS 13 to **macOS 26 Tahoe (26.6.2 / build 25G83)** and permanently fixed the "random black screen at boot" issue. [中文](README.md)
+Hackintosh workspace for a Colorful B460I + i5-10400 + RX 6800 build: migrated from macOS 13 to **macOS 26 Tahoe (26.7.5 / build 25G5511b)** and permanently fixed the "random black screen at boot" issue. [中文](README.md)
 
-> Updated 2026-08-31: the black-screen issue is fixed. The machine now runs macOS Tahoe 26.6.2, boots via OpenCore **1.0.7**, with identical new EFI on both the internal disk ESP and the USB stick ESP. Verified across multiple reboots with a 100% success rate.
+> Updated 2026-08-31: the black-screen issue is fixed. At that time the machine ran macOS Tahoe 26.6.2 with OpenCore **1.0.7**, with identical new EFI on both the internal disk ESP and the USB stick ESP. Verified across multiple reboots with a 100% success rate.
 
 > Updated 2026-12-22: WiFi switched to ForbiddenItlwm 0.8.0-alpha.1 (AWDL AirDrop, with BTLEAdvFixup 0.9.14); DisplayAudio 0.0.10 and DisplayBrightness 0.0.45 added; all kexts upgraded (Lilu 1.7.3 etc.); OpenCore 1.0.8; SimpleHDA 1.0.4-alpha restores onboard ALC662 analog audio. See [docs/09-2026-12-22-ForbiddenItlwm-DisplayAudio-升级记录.md](docs/09-2026-12-22-ForbiddenItlwm-DisplayAudio-升级记录.md).
+> Updated 2026-12-22 (later, external display brightness): DisplayBrightness 0.0.45 does drive hardware brightness over DDC/CI on both the GX321UR and the Redmi 27 NU, but its startup DDC probe only finishes ~**86 s** after boot — later than the CoreBrightness display scan (~17 s) — so no brightness module is created: **for the first ~90 s after boot there is no brightness slider and F1/F2 do nothing, then it appears by itself**. The `deploy/` LaunchDaemon (`local.displaybrightness.refresh` + `displaybrightness-refresh.sh`) restarts `corebrightnessd` once the probe has published; remove it once the upstream fix ([issue #10](https://github.com/Xiaoheixu/DisplayBrightness/issues/10) / [PR #11](https://github.com/Xiaoheixu/DisplayBrightness/pull/11)) ships. Details: [docs/10](docs/10-2026-12-22-DisplayBrightness-外接显示器亮度.md).
 > Research note: no usable AMD ROCm/HIP driver for macOS (ROCm is Linux/Windows only; community projects are Apple Silicon + Thunderbolt eGPU only) — see [docs/13](docs/13-2026-12-22-AMD-ROCm-HIP-macOS调研.md).
 
 ## Hardware
@@ -15,8 +16,8 @@ Hackintosh workspace for a Colorful B460I + i5-10400 + RX 6800 build: migrated f
 | CPU | Intel i5-10400 (Comet Lake) |
 | GPU | AMD Radeon RX 6800 16GB (Navi 21) |
 | WiFi/BT | Intel AX200 |
-| OS | macOS Tahoe 26.6.2 (25G83) |
-| Bootloader | OpenCore 1.0.7 |
+| OS | macOS Tahoe 26.7.5 (25G5511b) |
+| Bootloader | OpenCore 1.0.8 |
 
 ## The Problem: Random Black Screen at Boot
 
@@ -64,7 +65,7 @@ The `PlatformInfo → Generic` entries in the committed configs are placeholders
 
 1. **Generate your own SMBIOS** with [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) (or OpenCore Auxiliary Tools), model **iMac20,1** (matches i5-10400 + B460), and fill in `SystemSerialNumber`, `SystemUUID`, `MLB`.
 2. **ROM**: use your own wired/Wi-Fi card MAC address (base64, 6 bytes).
-3. **Deploy**: mount the target ESP (`diskutil mount diskXs1`) and copy `efi-new/tahoe-oc107/EFI` to the ESP root. If you edited the config, run `tools/oc-1.0.7/Utilities/ocvalidate/ocvalidate` first — deploy only with zero issues.
+3. **Deploy**: mount the target ESP (`diskutil mount diskXs1`) and copy `efi-new/tahoe-oc107/EFI` to the ESP root. If you edited the config, run `tools/oc-1.0.8/Utilities/ocvalidate/ocvalidate` first — deploy only with zero issues.
 4. **BIOS**: this machine sets `ResizeAppleGpuBars=8` in the config because of the RX 6800 GDDR6 training panic; adjust the value for your GPU's VRAM or disable Re-Size BAR in BIOS.
 5. **WiFi/BT**: Intel AX200 — WiFi via itlwm (with `HeliPort.app`, see `efi-new/companion/`), Bluetooth via IntelBluetoothFirmware (already in the EFI).
 6. **Debug switches**: `-v` (verbose), `Target=67` (OC logs on the ESP), `ApplePanic`, and `debug=0x100` are all ON; turn them off for daily use.
@@ -88,8 +89,9 @@ hackintosh-b460i-mac26/
 │   ├── nvram/                        # Full NVRAM export
 │   ├── panic/                        # 54 DiagnosticReports + 4 decoded panic logs
 │   └── sysdiagnose/                  # Sysdiagnose archive
+├── deploy/                           # System-side patch: displaybrightness-refresh.sh + LaunchDaemon
 ├── scripts/                          # Config analysis/patch/build scripts (all reproducible)
-└── tools/                            # OC 0.9.1/1.0.7, ProperTree (binaries not committed)
+└── tools/                            # OC 0.9.1/1.0.7/1.0.8, ProperTree (binaries not committed)
 ```
 
 ## Related Docs (Chinese)
