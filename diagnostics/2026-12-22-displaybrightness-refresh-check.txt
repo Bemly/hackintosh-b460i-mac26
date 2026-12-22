@@ -1,0 +1,32 @@
+=== DisplayBrightness 亮度滑杆缺失排查与修复 — 2026-12-22 20:05-20:25 ===
+OS: macOS 26.7.5 (25G5511b) Darwin 25.6.0; OC 1.0.8; Lilu 1.7.3
+Loaded: org.displaybrightness.experimental 0.0.45, org.displayaudio.slider 0.0.10
+Displays: GX321UR (main, 6016x3384, TV flag) + Redmi 27 NU (2880x5120 rotated), both DP on RX 6800
+
+Symptom: no brightness slider in System Settings>Displays, no F1/F2, no OSD.
+AX check of Displays pane: only AXSlider "欠扫描" present; no 亮度 slider.
+
+Direct IOKit test (/tmp/dbdiag/dbset.py):
+  get  -> 0.0000 (both displays)
+  set 40% -> rc 0; readback 0.4000
+  ioreg: DisplayBrightnessSetPropertiesEntry stage=entry-brightness value=40 result=0
+         DisplayBrightnessHardwareReply <6e880200100000640028e8>  (max 100, current 0x28=40)
+         DisplayBrightnessHardwareActual=40, HardwareOperation=get-after-write
+  restored to 0: reply back to <6e880200100000640000c0>
+=> DDC path and plugin worker fully functional.
+
+Root cause (matches upstream issue #10/#11): DisplayBrightnessBootstrapHistory.finishedUptimeNs=85958623418 (~86s)
+vs CoreBrightness display scan ~17s after boot; CoreBrightness never rescans => no display module.
+
+Workaround verified:
+  sudo killall corebrightnessd
+  -> log: "Successfully created new IIC device for displayID 0x6a6c0140 / 0x2100cf01"
+          "Brightness updates are enabled" (x2)
+  -> DisplayServicesCanChangeBrightness = True (both)
+  -> DisplayServicesSetBrightness(0.35) -> plugin DDC write 35 -> readback 35 (both); restored to 0.
+
+Deployed: /usr/local/bin/displaybrightness-refresh.sh (polls ioreg until all AppleDisplay publish
+DisplayBrightnessBootstrapState, max 300s, then killall corebrightnessd)
+          /Library/LaunchDaemons/local.displaybrightness.refresh.plist (RunAtLoad, arg 300)
+  log: /var/log/displaybrightness-refresh.log  -> "2026-12-22 20:21:36 refreshed corebrightnessd (waited 0s, displays 2/2 published)"
+Repo copies: deploy/displaybrightness-refresh.sh, deploy/local.displaybrightness.refresh.plist
