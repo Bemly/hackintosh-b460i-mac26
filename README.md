@@ -68,7 +68,7 @@
 2. **ROM**：填你自己有线/无线网卡的 MAC 地址（base64 格式，6 字节）。
 3. **部署**：挂载目标盘 ESP（`diskutil mount diskXs1`），把 `efi-new/tahoe-oc107/EFI` 拷到 ESP 根目录；改动过 config 先跑 `tools/oc-1.0.8/Utilities/ocvalidate/ocvalidate`，零问题再上。
 4. **BIOS**：本机因 RX 6800 GDDR6 训练 panic 设了 `ResizeAppleGpuBars=8`（config 内）；显卡显存不同请按需调整该值，或在 BIOS 直接关闭 Re-Size BAR。
-5. **WiFi/蓝牙**：Intel AX200，WiFi 走 itlwm（配套 `HeliPort.app`，见 `efi-new/companion/`），蓝牙走 IntelBluetoothFirmware（已随 EFI）。
+5. **WiFi/蓝牙**：Intel AX200，WiFi 现役走 **ForbiddenItlwm 0.8.0-alpha.1**（原生 `airportd` 接口，支持 AWDL 隔空投送，不需要 HeliPort；`efi-new/companion/HeliPort-v1.5.0.dmg` 只是旧 itlwm 方案的备用），蓝牙走 IntelBluetoothFirmware + BlueToolFixup + BTLEAdvFixup（均已随 EFI）。
 6. **调试开关**：`-v`（verbose 跑码）、`Target=67`（OC 日志落 ESP）、`ApplePanic`、`debug=0x100` 均为开启状态，日常使用建议关闭以加快开机。
 
 > 说明：本机内置盘/U盘 ESP 上跑的是真实标识的 config（机器要正常引导），仓库副本是脱敏占位符版本——两者除 PlatformInfo 外完全一致。
@@ -82,7 +82,7 @@ hackintosh-b460i-mac26/
 ├── hardware/01-硬件清单.md            # 硬件型号/ID/驱动方式总表
 ├── efi-backup/original-20260830/     # macOS13 时代 EFI 完整只读基线（回滚用）
 ├── efi-new/tahoe-oc107/EFI/          # ★ 现役 EFI 源（= 内置盘 ESP = U盘 ESP；PlatformInfo 为占位符，见上节）
-│   └── companion/HeliPort-v1.5.0.dmg # AX200 WiFi 连接工具
+│   └── companion/HeliPort-v1.5.0.dmg # AX200 旧 itlwm 方案的 WiFi 工具（现役 ForbiddenItlwm 不需要）
 ├── docs/                             # 02-08：config 导出/diff/升级评估/EFI 说明/装机步骤/交接手册
 ├── diagnostics/                      # 黑屏取证档案
 │   ├── findings.md                   # ★ 三轮诊断记录（根因/改动/验证）

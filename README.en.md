@@ -67,7 +67,7 @@ The `PlatformInfo → Generic` entries in the committed configs are placeholders
 2. **ROM**: use your own wired/Wi-Fi card MAC address (base64, 6 bytes).
 3. **Deploy**: mount the target ESP (`diskutil mount diskXs1`) and copy `efi-new/tahoe-oc107/EFI` to the ESP root. If you edited the config, run `tools/oc-1.0.8/Utilities/ocvalidate/ocvalidate` first — deploy only with zero issues.
 4. **BIOS**: this machine sets `ResizeAppleGpuBars=8` in the config because of the RX 6800 GDDR6 training panic; adjust the value for your GPU's VRAM or disable Re-Size BAR in BIOS.
-5. **WiFi/BT**: Intel AX200 — WiFi via itlwm (with `HeliPort.app`, see `efi-new/companion/`), Bluetooth via IntelBluetoothFirmware (already in the EFI).
+5. **WiFi/BT**: Intel AX200 — WiFi now runs **ForbiddenItlwm 0.8.0-alpha.1** (native `airportd` interface, AWDL AirDrop support, no HeliPort needed; `efi-new/companion/HeliPort-v1.5.0.dmg` is only a fallback for the old itlwm setup), Bluetooth via IntelBluetoothFirmware + BlueToolFixup + BTLEAdvFixup (all shipped in the EFI).
 6. **Debug switches**: `-v` (verbose), `Target=67` (OC logs on the ESP), `ApplePanic`, and `debug=0x100` are all ON; turn them off for daily use.
 
 > Note: the machine's internal/USB ESPs run a config with real identifiers (required for normal boot); the repo copy is the scrubbed placeholder version — identical in every other respect.
@@ -81,7 +81,7 @@ hackintosh-b460i-mac26/
 ├── hardware/01-硬件清单.md            # Full hardware inventory
 ├── efi-backup/original-20260830/     # Read-only baseline of the macOS 13-era EFI (rollback)
 ├── efi-new/tahoe-oc107/EFI/          # ★ Live EFI source (= internal ESP = USB ESP; PlatformInfo placeholders, see above)
-│   └── companion/HeliPort-v1.5.0.dmg # AX200 WiFi utility
+│   └── companion/HeliPort-v1.5.0.dmg # AX200 WiFi utility for the old itlwm setup (unused with ForbiddenItlwm)
 ├── docs/                             # 02-08: config exports/diff/upgrade assessment/EFI notes/install guide/handover manual
 ├── diagnostics/                      # Black-screen forensics archive
 │   ├── findings.md                   # ★ Three diagnostic rounds (root cause/changes/verification)
