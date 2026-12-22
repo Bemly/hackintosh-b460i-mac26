@@ -22,3 +22,5 @@
 - 不要从网上找所谓 "macOS ROCm kext" 安装：没有这样的项目，内核层也接不上。
 
 **本次未改动任何 EFI/config。**
+
+> 后续可行性分析见 [docs/14](docs/14-2026-12-22-把Linux-amdgpu搬到macOS的可行性.md)。
